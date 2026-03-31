@@ -20,7 +20,7 @@ final readonly class CharStatement implements QueryStatement
     {
         return sprintf(
             '`%s` CHAR(%s) %s %s',
-            $this->name,
+            $dialect->quoteIdentifier($this->name),
             $this->size,
             $this->default !== null ? "DEFAULT '{$this->default}'" : '',
             $this->nullable ? '' : 'NOT NULL',
